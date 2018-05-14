@@ -1,1 +1,16 @@
 Welcome to the quantum-enveloping-superalgebras wiki!
+
+In short, this project aims to model [quantum groups](https://en.wikipedia.org/wiki/Quantum_group) associated to [Lie algebras](https://en.wikipedia.org/wiki/Lie_algebra) and [superalgebras](https://en.wikipedia.org/wiki/Lie_superalgebra).
+More specifically, the software should allow us to model the half-quantized enveloping algebra (henceforth hqae) associated to then root data of a finite-dimensional semi-simple Lie superalgebra of basic classical type (e.g. a simple Lie algebra of any type or their super analogues). This is accomplished by using duality to present these algebras in terms of a shuffle product. The features emphasized here are their integral forms and PBW bases, with the objective being the computation of pseudo-canonical or canonical bases, as well as the associated crystal bases.
+
+The main pieces of the software are essentially complete. There are three main classes: RootSystem, which handles generation and manipulation of roots starting from a generalized Cartan matrix; Wordnomial, which handles manipulation of the basic elements of the word algebra (aka free non-commutative algebra on the simple roots) encapsulating the hqae; and QuantumGroup, which combines these two kinds of data to define the shuffle product, as well as providing the means to compute PBW, canonical, and crystal bases.
+
+It should be noted that in the case of quantum supergroups, the canonical and crystal bases are mainly experimental. Outside of some particular cases (to be described in an upcoming paper), it is unknown if there is a reasonable definition of a canonical basis. At present, for the canonical basis script actually produces a pseudo-canonical basis (a.k.a. a bar-invariant basis which is q-unitriangular with respect to a particular choice of PBW basis), which is known to be dependent on the PBW basis in general.
+
+There is still much left to do:
+
+1. Quality-of-life for users: documentation (including a brief overview of the theory) and descriptive errors. Also, QOL for editing the code: making more descriptive variables and fixing various other code-smells.
+
+2. _Optimization_; the software tends to chug as the rank or word-lengths increase. Partly this is to be expected (as the shuffle product requires **a+b choose a** multiplications to shuffle words of lengths **a** and **b**. Still, there are many redundancies in the code that are unnecessary, and it seems likely that making the underpinnings simpler will go a long way.
+
+3. More functionality. One obvious extension would be to describe the entire quantum group, and/or its idempotented form. This would not be too hard to do: we can use the triangular form to represent elements as (x,k,y), where x,y are elements of the hqae and k is a polynomial in the roots (or an idempotent); and multiplication can be described using commutation formulas to reorder products of tuples. Another obvious extension would be to be able to manipulate representations of the full quantum group, although this would seem to be challenging to do using the shuffle algebra presentation.
