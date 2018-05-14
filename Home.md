@@ -9,7 +9,7 @@ It should be noted that in the case of quantum supergroups, the canonical and cr
 
 There is still much left to do:
 
-1. _Quality-of-life_. for users, documentation (including a brief overview of the theory) and descriptive errors. For coding: making more descriptive variables and fixing various other code-smells.
+1. _Quality-of-life_. For users, documentation (including a brief overview of the theory) and descriptive errors. For coding: making more descriptive variables and fixing various other code-smells.
 
 2. _Optimization_. the software tends to chug as the rank or word-lengths increase. Partly this is to be expected (as the shuffle product requires **a+b choose a** multiplications to shuffle words of lengths **a** and **b**. Still, there are many redundancies in the code that are unnecessary, and it seems likely that making the underpinnings simpler will go a long way.
 
